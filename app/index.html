@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="ИдиомЛаб — сопоставительный анализ русских, английских и египетских арабских идиом: темы, символы, грамматика и национальный менталитет.">
+  <title>ИдиомЛаб — идиомы как зеркало культуры</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <div class="paper-grain" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <a class="brand" href="#overview" data-tab="overview" aria-label="ИдиомЛаб — на главную">
+      <span class="brand-mark" aria-hidden="true">И</span>
+      <span class="brand-text">
+        <strong>ИдиомЛаб</strong>
+        <small>сравнительная лингвистика</small>
+      </span>
+    </a>
+
+    <nav class="main-nav" aria-label="Основные разделы">
+      <button class="nav-link" data-tab="overview">Обзор</button>
+      <button class="nav-link" data-tab="library">Библиотека</button>
+      <button class="nav-link" data-tab="import">Импорт</button>
+      <button class="nav-link" data-tab="themes">Темы</button>
+      <button class="nav-link" data-tab="compare">Сравнение</button>
+      <button class="nav-link" data-tab="mentality">Менталитет</button>
+      <button class="nav-link" data-tab="report">Отчёт <span class="nav-count" id="report-nav-count" hidden></span></button>
+    </nav>
+
+    <div class="top-actions">
+      <span class="server-dot" id="server-dot" title="Проверка локального сервера"></span>
+      <button class="btn btn-ghost btn-sm" data-tab="import">Загрузить список</button>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- ================= ОБЗОР ================= -->
+    <section class="view" id="view-overview" aria-labelledby="overview-title">
+      <div class="hero">
+        <div class="hero-copy">
+          <div class="eyebrow">RU · EN · AR-EG &nbsp;|&nbsp; корпус идиом и пословиц</div>
+          <h1 id="overview-title">Идиомы как <em>зеркало</em><br>национального менталитета</h1>
+          <p class="lead">Загрузите список выражений — программа определит тему, национальный аспект, символы и грамматическую модель каждой идиомы, объединит их в тематические группы и покажет, где русская, английская и египетская картины мира сходятся, а где расходятся.</p>
+          <div class="hero-actions">
+            <button class="btn btn-primary" data-tab="import">Анализировать документ <span aria-hidden="true">→</span></button>
+            <button class="btn btn-outline" data-tab="library">Открыть библиотеку</button>
+            <button class="btn btn-link" data-tab="compare">Сопоставить идиомы</button>
+          </div>
+          <div class="hero-stats" id="overview-stats"></div>
+        </div>
+        <aside class="hero-feature" id="featured-block" aria-label="Пример сопоставления"></aside>
+      </div>
+
+      <section class="workspace-section">
+        <div class="section-kicker">Как это работает</div>
+        <div class="steps">
+          <article class="step">
+            <span class="step-num">01</span>
+            <h3>Загрузите список</h3>
+            <p>DOCX, XLSX, TXT, CSV или просто вставьте строки. Одна идиома — одна строка.</p>
+          </article>
+          <article class="step">
+            <span class="step-num">02</span>
+            <h3>Получите разметку</h3>
+            <p>Тема, аспект менталитета, концепт, символы, бытовые реалии и грамматическая структура.</p>
+          </article>
+          <article class="step">
+            <span class="step-num">03</span>
+            <h3>Соберите группы</h3>
+            <p>Идиомы объединяются по темам и смысловым гнёздам — внутри одного языка и между языками.</p>
+          </article>
+          <article class="step">
+            <span class="step-num">04</span>
+            <h3>Сравните культуры</h3>
+            <p>Сходство смысла, различия образов, грамматики и «предметного словаря» культуры.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="workspace-section">
+        <div class="section-head compact">
+          <div>
+            <div class="section-kicker">Три языковых профиля</div>
+            <h2>Как звучит культура</h2>
+          </div>
+          <button class="btn btn-ghost" data-tab="mentality">Матрица менталитета →</button>
+        </div>
+        <div class="lang-grid" id="overview-langs"></div>
+      </section>
+
+      <section class="workspace-section">
+        <div class="section-head compact">
+          <div>
+            <div class="section-kicker">Тематическая карта</div>
+            <h2>Что чаще всего становится поводом для идиомы</h2>
+          </div>
+          <button class="btn btn-ghost" data-tab="themes">Все темы →</button>
+        </div>
+        <div class="theme-strip" id="overview-themes"></div>
+      </section>
+    </section>
+
+    <!-- ================= БИБЛИОТЕКА ================= -->
+    <section class="view" id="view-library" aria-labelledby="library-title">
+      <div class="section-head">
+        <div>
+          <div class="section-kicker">Корпус</div>
+          <h1 id="library-title">Библиотека идиом</h1>
+          <p class="section-lead">Фильтруйте по языку, теме и аспекту менталитета. Откройте карточку, чтобы увидеть образ, символы, бытовые реалии и грамматику.</p>
+        </div>
+        <div class="head-actions">
+          <button class="btn btn-outline" data-action="add-manual">+ Своя идиома</button>
+        </div>
+      </div>
+
+      <div class="toolbar">
+        <label class="search-field">
+          <span class="search-icon" aria-hidden="true">⌕</span>
+          <input type="search" id="library-search" placeholder="Поиск по идиоме или значению…" autocomplete="off">
+        </label>
+        <div class="lang-filter" role="group" aria-label="Фильтр по языку">
+          <button class="chip-btn active" data-lang-filter="all">Все языки</button>
+          <button class="chip-btn" data-lang-filter="ru">RU</button>
+          <button class="chip-btn" data-lang-filter="en">EN</button>
+          <button class="chip-btn" data-lang-filter="ar">AR-EG</button>
+        </div>
+        <label class="select-field">
+          <span>Тема</span>
+          <select id="filter-theme"><option value="all">Все темы</option></select>
+        </label>
+        <label class="select-field">
+          <span>Аспект</span>
+          <select id="filter-aspect"><option value="all">Все аспекты</option></select>
+        </label>
+        <label class="select-field">
+          <span>Порядок</span>
+          <select id="filter-sort">
+            <option value="theme">По темам</option>
+            <option value="lang">По языкам</option>
+            <option value="alpha">По алфавиту</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="result-line">
+        <span id="library-count"></span>
+        <span class="result-tools">
+          <span class="muted" id="library-hint"></span>
+          <button class="btn btn-link btn-sm" data-action="clear-filters">Сбросить</button>
+        </span>
+      </div>
+      <div class="idiom-grid" id="library-grid"></div>
+    </section>
+
+    <!-- ================= ИМПОРТ ================= -->
+    <section class="view" id="view-import" aria-labelledby="import-title">
+      <div class="section-head">
+        <div>
+          <div class="section-kicker">Анализ списка</div>
+          <h1 id="import-title">Загрузить и разобрать документ</h1>
+          <p class="section-lead">Программа найдёт идиомы в корпусе, а незнакомые разметит эвристически. Спорные случаи можно уточнить вручную и сохранить в библиотеку.</p>
+        </div>
+        <div class="head-actions">
+          <span class="server-state" id="server-state"><span class="dot"></span> проверка сервера…</span>
+        </div>
+      </div>
+
+      <div class="import-layout">
+        <div class="import-column">
+          <div class="dropzone" id="dropzone" tabindex="0" role="button" aria-label="Загрузить документ">
+            <div class="drop-icon" aria-hidden="true">⇪</div>
+            <strong>Перетащите файл сюда</strong>
+            <p>DOCX, XLSX, TXT, CSV, MD, PDF. Для DOCX/XLSX/PDF нужен локальный запуск через <code>start.bat</code>.</p>
+            <span class="btn btn-outline btn-sm">Выбрать файл</span>
+            <input type="file" id="file-input" accept=".docx,.xlsx,.xlsm,.txt,.csv,.tsv,.md,.json,.pdf" hidden>
+          </div>
+          <div class="file-note" id="file-note"></div>
+        </div>
+
+        <div class="import-column paste-column">
+          <label class="field-label" for="import-text">Или вставьте список — одна идиома в строке</label>
+          <textarea id="import-text" rows="10" spellcheck="false" placeholder="не в своей тарелке
+a fish out of water
+بكرة في المشمش
+
+Можно указать язык: ru: … / en: … / ar: …"></textarea>
+          <div class="import-controls">
+            <label class="select-field">
+              <span>Язык списка</span>
+              <select id="import-lang">
+                <option value="auto">Определить автоматически</option>
+                <option value="ru">Русский</option>
+                <option value="en">Английский</option>
+                <option value="ar">Египетский арабский</option>
+              </select>
+            </label>
+            <button class="btn btn-primary" data-action="analyze-list">Разобрать список <span aria-hidden="true">→</span></button>
+            <button class="btn btn-link btn-sm" data-action="load-demo">Пример</button>
+            <button class="btn btn-link btn-sm" data-action="clear-import">Очистить</button>
+          </div>
+          <p class="microcopy">До 400 строк за раз. Если в CSV/XLSX есть колонки <code>idiom</code>, <code>lang</code>, <code>meaning</code>, программа распознает их автоматически.</p>
+        </div>
+      </div>
+
+      <div id="import-summary" class="analysis-summary"></div>
+      <div id="import-results"></div>
+    </section>
+
+    <!-- ================= ТЕМЫ ================= -->
+    <section class="view" id="view-themes" aria-labelledby="themes-title">
+      <div class="section-head">
+        <div>
+          <div class="section-kicker">Группировка</div>
+          <h1 id="themes-title">Тематические группы</h1>
+          <p class="section-lead">Каждая тема — это сфера опыта, из которой язык берёт материал. Общие темы показывают, где культуры пересекаются; уникальные — где расходятся.</p>
+        </div>
+        <div class="head-actions">
+          <button class="btn btn-outline" data-tab="library">Смотреть все идиомы</button>
+        </div>
+      </div>
+      <div class="theme-summary" id="theme-summary"></div>
+      <div class="themes-grid" id="themes-grid"></div>
+    </section>
+
+    <!-- ================= СРАВНЕНИЕ ================= -->
+    <section class="view" id="view-compare" aria-labelledby="compare-title">
+      <div class="section-head">
+        <div>
+          <div class="section-kicker">Сопоставительный анализ</div>
+          <h1 id="compare-title">Сравнить идиомы</h1>
+          <p class="section-lead">Выберите две идиомы разных языков. Программа покажет сходство смысла, различия символов и бытовых реалий, грамматические модели и разные способы осмысления одного явления.</p>
+        </div>
+      </div>
+
+      <div class="compare-controls">
+        <label class="select-field wide">
+          <span>Идиома A</span>
+          <select id="compare-a"></select>
+        </label>
+        <button class="swap-btn" data-action="swap-compare" title="Поменять местами" aria-label="Поменять идиомы местами">⇄</button>
+        <label class="select-field wide">
+          <span>Идиома B</span>
+          <select id="compare-b"></select>
+        </label>
+        <button class="btn btn-outline" data-action="auto-match">Подобрать эквивалент</button>
+      </div>
+      <div class="suggestions" id="compare-suggestions"></div>
+      <div id="compare-result"></div>
+
+      <section class="clusters-section">
+        <div class="section-head compact">
+          <div>
+            <div class="section-kicker">Межъязыковые связи</div>
+            <h2>Концептуальные гнёзда</h2>
+            <p class="section-lead">Смысловые узлы, в которых встречаются два или три языка. Внутри одного гнезда видно, как по-разному упакован общий опыт.</p>
+          </div>
+          <span class="count-pill" id="cluster-count"></span>
+        </div>
+        <div class="clusters-list" id="concept-clusters"></div>
+      </section>
+    </section>
+
+    <!-- ================= МЕНТАЛИТЕТ ================= -->
+    <section class="view" id="view-mentality" aria-labelledby="mentality-title">
+      <div class="section-head">
+        <div>
+          <div class="section-kicker">Национальные аспекты</div>
+          <h1 id="mentality-title">Матрица менталитета</h1>
+          <p class="section-lead">Частотность аспектов в корпусе. Это карта культурных акцентов, а не характеристика отдельных людей: идиоматика фиксирует коллективные установки.</p>
+        </div>
+        <div class="head-actions">
+          <button class="btn btn-outline" data-tab="report">Включить в отчёт</button>
+        </div>
+      </div>
+      <div class="notice">
+        <strong>Как читать матрицу.</strong> Значение в клетке — число идиом данного языка, в которых размечен соответствующий аспект. Одна идиома может поддерживать несколько аспектов. Совпадение аспекта в двух языках не означает полной эквивалентности: важен ещё образ и грамматика.
+      </div>
+      <div class="matrix-wrap" id="mentality-matrix"></div>
+      <section class="workspace-section">
+        <div class="section-head compact">
+          <div>
+            <div class="section-kicker">Пересечения</div>
+            <h2>Общие черты</h2>
+          </div>
+          <span class="count-pill" id="shared-aspects-count"></span>
+        </div>
+        <div id="shared-aspects"></div>
+      </section>
+      <section class="workspace-section">
+        <div class="section-head compact">
+          <div>
+            <div class="section-kicker">Различия</div>
+            <h2>Уникальные акценты</h2>
+          </div>
+        </div>
+        <div class="unique-grid" id="unique-aspects"></div>
+      </section>
+      <section class="workspace-section">
+        <div class="mentality-conclusion" id="mentality-conclusion"></div>
+      </section>
+    </section>
+
+    <!-- ================= ОТЧЁТ ================= -->
+    <section class="view" id="view-report" aria-labelledby="report-title">
+      <div class="section-head">
+        <div>
+          <div class="section-kicker">Результат исследования</div>
+          <h1 id="report-title">Собрать отчёт</h1>
+          <p class="section-lead">Автономный HTML-отчёт со всеми разделами: темы, аспекты, концептуальные гнёзда, избранные сопоставления и каталог. Его можно скачать, открыть в Word или распечатать в PDF.</p>
+        </div>
+      </div>
+
+      <div class="report-layout">
+        <div class="report-settings">
+          <label class="field-label" for="report-title-input">Название отчёта</label>
+          <input class="text-input" id="report-title-input" value="Идиомы как зеркало национального менталитета">
+          <label class="field-label" for="report-subtitle-input">Подзаголовок</label>
+          <input class="text-input" id="report-subtitle-input" value="Сопоставительный анализ русской, английской и египетской арабской идиоматики">
+
+          <div class="options">
+            <label class="check-row"><input type="checkbox" id="report-opt-themes" checked> Тематические группы</label>
+            <label class="check-row"><input type="checkbox" id="report-opt-aspects" checked> Общие черты менталитета</label>
+            <label class="check-row"><input type="checkbox" id="report-opt-clusters" checked> Концептуальные гнёзда</label>
+            <label class="check-row"><input type="checkbox" id="report-opt-comparisons" checked> Избранные сопоставления</label>
+            <label class="check-row"><input type="checkbox" id="report-opt-catalog" checked> Полный каталог идиом</label>
+            <label class="check-row"><input type="checkbox" id="report-opt-method" checked> Методика и источники</label>
+          </div>
+
+          <div class="report-actions">
+            <button class="btn btn-primary" data-action="preview-report">Предпросмотр</button>
+            <button class="btn btn-outline" data-action="download-report">Скачать HTML</button>
+            <button class="btn btn-outline" data-action="print-report">Печать / PDF</button>
+            <button class="btn btn-link btn-sm" data-action="export-csv">CSV</button>
+            <button class="btn btn-link btn-sm" data-action="export-json">JSON</button>
+          </div>
+        </div>
+
+        <aside class="report-summary">
+          <div class="report-card">
+            <div class="section-kicker">Содержание</div>
+            <h3>Что попадёт в отчёт</h3>
+            <div class="report-stats" id="report-stats"></div>
+            <div class="saved-comparisons" id="saved-comparisons"></div>
+          </div>
+          <div class="report-tip">
+            <strong>Совет.</strong> Добавляйте пары в отчёт со страницы «Сравнение»: так в финальный документ попадут именно те сопоставления, которые важны для вашей работы. Если ничего не добавлено, отчёт автоматически возьмёт три межъязыковых гнезда.
+          </div>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div>
+      <strong>ИдиомЛаб</strong> · учебный инструмент сопоставительной лингвистики
+    </div>
+    <div>
+      RU · EN · AR-EG &nbsp;|&nbsp; офлайн-корпус, локальный анализ, экспорт
+    </div>
+  </footer>
+
+  <div id="modal-root"></div>
+  <div id="toast-root" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/corpus.js"></script>
+  <script src="js/corpus-en.js"></script>
+  <script src="js/corpus-ar.js"></script>
+  <script src="js/analyzer.js"></script>
+  <script src="js/compare.js"></script>
+  <script src="js/report.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

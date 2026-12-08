@@ -1,0 +1,15 @@
+ru: не в своей тарелке
+ru: копейка рубль бережёт
+ru: семь раз отмерь, один раз отрежь
+ru: собаку съел
+ru: душа нараспашку
+en: a fish out of water
+en: when pigs fly
+en: once bitten, twice shy
+en: the elephant in the room
+en: a heart of gold
+ar: بكرة في المشمش
+ar: اللي على راسه بطحة يحسس عليها
+ar: عين الحسود فيها عود
+ar: الضيف على العين والراس
+ar: بينهم عيش وملح

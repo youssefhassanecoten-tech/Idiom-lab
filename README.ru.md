@@ -2,6 +2,8 @@
 
 [English version](README.md) | **Русский**
 
+**Репозиторий:** [github.com/youssefhassanecoten-tech/Idiom-lab](https://github.com/youssefhassanecoten-tech/Idiom-lab)
+
 Локальное приложение для сопоставительного анализа идиом **русского**, **английского** и **египетского арабского** языков.
 
 ![Обзор интерфейса ИдиомЛаб](docs/overview.png)
